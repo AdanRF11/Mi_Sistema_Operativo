@@ -1,0 +1,338 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [4 0 R 6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1932 >>
+stream
+BT
+/F1 10 Tf
+45 795 Td
+13 TL
+(MI SISTEMA OPERATIVO - PLAN DE PRUEBAS) Tj
+T*
+(ESTADO: PENDIENTE DE EJECUCION. NO ES EVIDENCIA DE APROBACION.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(# Plan de pruebas y evidencias) Tj
+T*
+() Tj
+T*
+(ESTADO: NO EJECUTADAS.) Tj
+T*
+(Completar con fecha, placa, compilador y resultados reales.) Tj
+T*
+(Guardar las evidencias en docs/evidencias/.) Tj
+T*
+() Tj
+T*
+(## 1. Compilacion) Tj
+T*
+() Tj
+T*
+(Ejecutar make test y make.) Tj
+T*
+(Exigir cero errores y advertencias, PASS del heap y limites de memoria) Tj
+T*
+(aprobados. Conservar salida, mapa y version de avr-gcc.) Tj
+T*
+() Tj
+T*
+(La prueba de host utiliza mem/heap.c real, pero no verifica el puerto AVR.) Tj
+T*
+() Tj
+T*
+(## 2. Arranque) Tj
+T*
+() Tj
+T*
+(Cargar el HEX nuevo y abrir UART a 9600 8N1.) Tj
+T*
+(Ejecutar help, ps, uptime, mem y stats.) Tj
+T*
+(Verificar los IDs 0-4 y las cuatro tareas de usuario.) Tj
+T*
+(El shell debe responder mientras D13 parpadea.) Tj
+T*
+() Tj
+T*
+(## 3. Expropiacion) Tj
+T*
+() Tj
+T*
+(Ejecutar probe repetidamente.) Tj
+T*
+(Exigir OK y continuidad de las tareas.) Tj
+T*
+() Tj
+T*
+(Ejecutar bench rr.) Tj
+T*
+(Las tareas del benchmark no llaman sleep ni yield.) Tj
+T*
+(Las tres deben terminar sin PANIC.) Tj
+T*
+() Tj
+T*
+(Probe es una prueba limitada de preservacion de registros.) Tj
+T*
+(No cubre todas las instrucciones ni todos los puntos de interrupcion.) Tj
+T*
+() Tj
+T*
+(## 4. Comparacion de planificadores) Tj
+T*
+() Tj
+T*
+(Ejecutar diez veces bench rr y diez veces bench prio.) Tj
+T*
+(Guardar response_ms, ready_ms y cpu_ms por tarea.) Tj
+T*
+(Ambas pruebas utilizan quantum 2.) Tj
+T*
+() Tj
+T*
+(Calcular promedios de respuesta y espera por politica.) Tj
+T*
+(Reportar variacion y resolucion de 1 ms.) Tj
+T*
+(No presentar valores teoricos como mediciones reales.) Tj
+T*
+() Tj
+T*
+(Ejecutar demo para recuperar las tareas fisicas.) Tj
+T*
+() Tj
+T*
+(## 5. Productor-consumidor) Tj
+T*
+() Tj
+T*
+(Ejecutar demo y observar stats y ps.) Tj
+T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1913 >>
+stream
+BT
+/F1 10 Tf
+45 795 Td
+13 TL
+(Verificar:) Tj
+T*
+(- queued permanece entre 0 y 4.) Tj
+T*
+(- \(sent - received\) modulo 65536 coincide con queued.) Tj
+T*
+(- El productor se bloquea cuando la cola esta llena.) Tj
+T*
+() Tj
+T*
+(Ejecutar kill 1 y esperar a que la cola se vacie.) Tj
+T*
+(El consumidor debe bloquearse.) Tj
+T*
+(Ejecutar run 1 y comprobar recuperacion.) Tj
+T*
+() Tj
+T*
+(Ejecutar kill 2 y esperar a que se llene la cola.) Tj
+T*
+(El productor debe bloquearse.) Tj
+T*
+(Ejecutar run 2 y comprobar recuperacion.) Tj
+T*
+() Tj
+T*
+(Pulsar D2 y observar D12.) Tj
+T*
+(El retardo debido a las muestras acumuladas es intencional.) Tj
+T*
+() Tj
+T*
+(Ejecutar synctest para pruebas basicas de semaforo y mutex.) Tj
+T*
+(Agregar una prueba concurrente dedicada con tareas esperando en dos) Tj
+T*
+(semaforos distintos: signal sobre uno no debe desbloquear al otro.) Tj
+T*
+(Esta prueba concurrente no esta automatizada por synctest.) Tj
+T*
+() Tj
+T*
+(## 6. Memoria) Tj
+T*
+() Tj
+T*
+(Make test verifica agotamiento, reutilizacion, propietarios,) Tj
+T*
+(solicitudes invalidas y doble free.) Tj
+T*
+() Tj
+T*
+(En placa, despues de terminar bench rr, ejecutar:) Tj
+T*
+(mem) Tj
+T*
+(alloc 8) Tj
+T*
+(mem) Tj
+T*
+(free) Tj
+T*
+(mem) Tj
+T*
+(free) Tj
+T*
+() Tj
+T*
+(La asignacion ocupa 16 bytes.) Tj
+T*
+(La segunda liberacion debe rechazarse.) Tj
+T*
+() Tj
+T*
+(Realizar esta prueba con las tareas fisicas detenidas evita que una) Tj
+T*
+(asignacion temporal del productor cambie las cifras observadas.) Tj
+T*
+() Tj
+T*
+(## 7. Shell y estados) Tj
+T*
+() Tj
+T*
+(Kill 3 detiene el latido; run 3 lo reinicia.) Tj
+T*
+(Run sobre una tarea activa se rechaza.) Tj
+T*
+(Kill 0 y kill 4 se rechazan.) Tj
+T*
+(Comprobar IDs invalidos, numeros mal formados, CRLF y lineas largas.) Tj
+T*
+() Tj
+T*
+(## 8. Pilas) Tj
+T*
+() Tj
+T*
+(Consultar stack durante la carga maxima.) Tj
+T*
+(Revisar .su y sumar cadenas de llamadas con contexto y despachador.) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1279 >>
+stream
+BT
+/F1 10 Tf
+45 795 Td
+13 TL
+(En una compilacion exclusiva de prueba, alterar un centinela bajo.) Tj
+T*
+(Comprobar PANIC en el siguiente cambio de contexto.) Tj
+T*
+(Retirar esa alteracion antes de entregar.) Tj
+T*
+() Tj
+T*
+(No marcar la prueba como aprobada sin ejecutarla.) Tj
+T*
+(Un desbordamiento extremo puede corromper memoria antes de detectarse.) Tj
+T*
+() Tj
+T*
+(## 9. Demostracion fisica) Tj
+T*
+() Tj
+T*
+(Mostrar en el video:) Tj
+T*
+(- Placa, conexiones y version del codigo.) Tj
+T*
+(- Shell y PCB.) Tj
+T*
+(- Boton y LEDs controlados por tareas distintas.) Tj
+T*
+(- Bloqueo y recuperacion del productor-consumidor.) Tj
+T*
+(- Kill y run.) Tj
+T*
+(- Gestor de memoria.) Tj
+T*
+(- Comparacion de planificadores.) Tj
+T*
+() Tj
+T*
+(## Cierre) Tj
+T*
+() Tj
+T*
+([ ] Compilacion y limites aprobados.) Tj
+T*
+([ ] Heap aprobado.) Tj
+T*
+([ ] Arranque y shell aprobados.) Tj
+T*
+([ ] Contexto probado.) Tj
+T*
+([ ] Cuatro tareas de usuario demostradas.) Tj
+T*
+([ ] Ambos planificadores medidos.) Tj
+T*
+([ ] Cola y semaforos probados con bloqueos reales.) Tj
+T*
+([ ] Semaforos independientes probados concurrentemente.) Tj
+T*
+([ ] Pilas revisadas y deteccion probada.) Tj
+T*
+([ ] Video grabado.) Tj
+T*
+([ ] PDF completado con evidencia real.) Tj
+T*
+([ ] Reporte final actualizado.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000002307 00000 n 
+0000002433 00000 n 
+0000004398 00000 n 
+0000004524 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5855
+%%EOF
